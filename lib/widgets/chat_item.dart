@@ -9,28 +9,36 @@ class ChatItem extends StatelessWidget {
     return ListTile(
       leading: CircleAvatar(
         radius: 28,
-        backgroundImage: NetworkImage(chat.image),
+        backgroundImage: AssetImage(chat.image),
       ),
       title: Text(
         chat.name,
-        style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 17),
+        style: const TextStyle(
+          color: Colors.white,
+          fontSize: 17,
+          fontWeight: FontWeight.w600,
+        ),
       ),
+
       subtitle: Text(
         chat.message,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
+        style: const TextStyle(color: Color(0xff8696a0), fontSize: 13),
       ),
+
       trailing: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Text(chat.time),
+          Text(chat.time, style: const TextStyle(color: Colors.green)),
+
           if (chat.unread > 0)
             CircleAvatar(
               radius: 10,
               backgroundColor: Colors.green,
               child: Text(
                 '${chat.unread}',
-                style: const TextStyle(fontSize: 12),
+                style: const TextStyle(color: Colors.black, fontSize: 12),
               ),
             ),
         ],
