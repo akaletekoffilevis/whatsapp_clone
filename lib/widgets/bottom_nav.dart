@@ -12,7 +12,7 @@ class BottomNav extends StatelessWidget {
         const BottomNavigationBarItem(icon: Icon(Icons.chat), label: 'Chats'),
         const BottomNavigationBarItem(icon: Icon(Icons.call), label: 'Calls'),
         const BottomNavigationBarItem(
-          icon: Icon(Icons.update),
+          icon: Icon(Icons.history),
           label: 'Updates',
         ),
         const BottomNavigationBarItem(

@@ -11,8 +11,11 @@ class ChatItem extends StatelessWidget {
         radius: 28,
         backgroundImage: AssetImage(chat.image),
       ),
+
       title: Text(
         chat.name,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
         style: const TextStyle(
           color: Colors.white,
           fontSize: 17,
@@ -30,7 +33,10 @@ class ChatItem extends StatelessWidget {
       trailing: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Text(chat.time, style: const TextStyle(color: Colors.green)),
+          Text(
+            chat.time,
+            style: const TextStyle(color: Colors.green, fontSize: 10),
+          ),
 
           if (chat.unread > 0)
             CircleAvatar(
@@ -38,7 +44,7 @@ class ChatItem extends StatelessWidget {
               backgroundColor: Colors.green,
               child: Text(
                 '${chat.unread}',
-                style: const TextStyle(color: Colors.black, fontSize: 12),
+                style: const TextStyle(color: Colors.black, fontSize: 10),
               ),
             ),
         ],

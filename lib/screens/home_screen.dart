@@ -9,8 +9,8 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-
       appBar: AppBar(
+        backgroundColor: const Color(0xff0B141A),
         title: const Text('WhatsApp'),
         actions: [
           IconButton(icon: const Icon(Icons.camera_alt), onPressed: () {}),
@@ -21,7 +21,13 @@ class HomeScreen extends StatelessWidget {
       body: Column(
         children: [
           const SearchBox(),
-          const ListTile(leading: Icon(Icons.archive), title: Text('Archived')),
+          const ListTile(
+            leading: Icon(
+              Icons.archive,
+              color: Color.fromARGB(255, 124, 129, 129),
+            ),
+            title: Text('Archived', style: TextStyle(color: Color.fromARGB(255, 124, 129, 129))),
+          ),
           Expanded(
             child: ListView.builder(
               itemCount: chats.length,
@@ -33,11 +39,19 @@ class HomeScreen extends StatelessWidget {
 
       floatingActionButton: FloatingActionButton(
         backgroundColor: Colors.white,
-        child: const Icon(Icons.add_comment, color: Colors.black),
+        elevation: 5,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+
+        child: Transform(
+          alignment: Alignment.center,
+          transform: Matrix4.identity()..scale(-1.0, 1.0),
+          child: const Icon(Icons.add_comment_rounded, color: Colors.black),
+        ),
+
         onPressed: () {},
       ),
+
       bottomNavigationBar: const BottomNav(),
     );
-    
   }
 }
