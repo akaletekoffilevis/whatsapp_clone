@@ -2,12 +2,17 @@ import 'package:flutter/material.dart';
 
 class BottomNav extends StatelessWidget {
   const BottomNav({super.key});
+
   @override
   Widget build(BuildContext context) {
+
     return BottomNavigationBar(
-      backgroundColor: const Color(0xff0B141A),
+      backgroundColor: const Color.fromARGB(0, 11, 20, 26),
       selectedItemColor: Colors.white,
       unselectedItemColor: Colors.grey,
+      showSelectedLabels: true,
+      showUnselectedLabels: true,
+      type: BottomNavigationBarType.fixed,
       items: [
         const BottomNavigationBarItem(icon: Icon(Icons.chat), label: 'Chats'),
         const BottomNavigationBarItem(icon: Icon(Icons.call), label: 'Calls'),
@@ -16,7 +21,7 @@ class BottomNav extends StatelessWidget {
           label: 'Updates',
         ),
         const BottomNavigationBarItem(
-          icon: Icon(Icons.home_repair_service_outlined),
+          icon: Icon(Icons.home_work_outlined),
           label: 'Tools',
         ),
       ],

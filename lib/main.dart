@@ -13,11 +13,12 @@ class WhatsAppClone extends StatelessWidget {
 
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      
+
       theme: ThemeData(
         brightness: Brightness.dark,
         scaffoldBackgroundColor: const Color(0xff0B141A),
       ),
+      
       home: const HomeScreen(),
     );
   }
